@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { CompanyBrand } from '../components/ui/CompanyBrand';
+import { getCompanyAndOffice } from '../services/company.service';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const { company } = await getCompanyAndOffice();
+const companyName = company?.company_name ?? 'Absensi Kantor';
+const logoUrl = company?.logo_url ?? null;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — {companyName}</title>
+  </head>
+  <body class="min-h-screen text-neutral-900">
+    <header class="no-print sticky top-0 z-20 border-b border-neutral-200/80 bg-white/90 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <CompanyBrand companyName={companyName} logoUrl={logoUrl} />
+        <nav class="flex flex-wrap items-center gap-4 text-xs font-medium text-neutral-600">
+          <a href="/absen" class="hover:text-neutral-950">Absen</a>
+          <a href="/riwayat" class="hover:text-neutral-950">Riwayat</a>
+          <a href="/admin/laporan" class="hover:text-neutral-950">Laporan</a>
+          <a href="/admin/karyawan" class="hover:text-neutral-950">Karyawan</a>
+          <a href="/admin/perusahaan" class="hover:text-neutral-950">Perusahaan & GPS</a>
+          <a href="/login" class="rounded-lg border border-neutral-200 px-2.5 py-1 text-neutral-800">
+            Login
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-6">
+      <slot />
+    </main>
+  </body>
+</html>

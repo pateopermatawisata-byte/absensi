@@ -1,0 +1,44 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+---
+
+<AppLayout title="Riwayat Kehadiran">
+  <div class="rounded-2xl border border-neutral-200 bg-white p-5">
+    <h1 class="text-base font-semibold text-neutral-900">Riwayat Kehadiran Saya</h1>
+    <div id="history-list" class="mt-4 space-y-2 text-xs tabular-nums text-neutral-700">
+      Memuat riwayat...
+    </div>
+  </div>
+
+  <script>
+    import { supabase } from '../lib/supabase';
+    import { getMyAttendanceHistory } from '../services/attendance.service';
+    import { formatTimeInTimezone } from '../utils/date.util';
+
+    const container = document.getElementById('history-list');
+    (async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user || !container) {
+        if (container) container.textContent = 'Silakan login terlebih dahulu.';
+        return;
+      }
+      const logs = await getMyAttendanceHistory(user.id);
+      if (logs.length === 0) {
+        container.textContent = 'Belum ada catatan kehadiran.';
+        return;
+      }
+      container.innerHTML = logs
+        .map(
+          (row) =>
+            `<div class="flex items-center justify-between rounded-xl border border-neutral-200 px-3.5 py-2.5">
+              <span class="font-medium">${row.work_date}</span>
+              <span>In: ${formatTimeInTimezone(row.clock_in_at, 'Asia/Makassar')} · Out: ${formatTimeInTimezone(row.clock_out_at, 'Asia/Makassar')}</span>
+              <span>${row.is_remote_in || row.is_remote_out ? 'Remote' : row.is_late ? 'Terlambat' : 'Hadir'}</span>
+            </div>`
+        )
+        .join('');
+    })();
+  </script>
+</AppLayout>
