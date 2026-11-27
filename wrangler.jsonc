@@ -1,14 +1,7 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "absensi-kantor",
 	"compatibility_date": "2026-11-23",
 	"compatibility_flags": ["global_fetch_strictly_public"],
-	"name": "absensi-kantor",
-	"main": "@astrojs/cloudflare/entrypoints/server",
-	"assets": {
-		"directory": "./dist",
-		"binding": "ASSETS"
-	},
-	"observability": {
-		"enabled": true
-	}
+	"pages_build_output_dir": "./dist"
 }

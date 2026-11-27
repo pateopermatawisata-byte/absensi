@@ -1,16 +1,13 @@
 ---
 import '../styles/global.css';
-import { CompanyBrand } from '../components/ui/CompanyBrand';
-import { getCompanyAndOffice } from '../services/company.service';
+import { CompanyBrandLoader } from '../components/ui/CompanyBrandLoader';
 
 interface Props {
   title: string;
 }
 
 const { title } = Astro.props;
-const { company } = await getCompanyAndOffice();
-const companyName = company?.company_name ?? 'Absensi Kantor';
-const logoUrl = company?.logo_url ?? null;
+const companyName = 'Absensi Kantor';
 ---
 
 <!doctype html>
@@ -23,7 +20,7 @@ const logoUrl = company?.logo_url ?? null;
   <body class="min-h-screen text-neutral-900">
     <header class="no-print sticky top-0 z-20 border-b border-neutral-200/80 bg-white/90 backdrop-blur">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <CompanyBrand companyName={companyName} logoUrl={logoUrl} />
+        <CompanyBrandLoader client:load pageTitle={title} />
         <nav class="flex flex-wrap items-center gap-4 text-xs font-medium text-neutral-600">
           <a href="/absen" class="hover:text-neutral-950">Absen</a>
           <a href="/riwayat" class="hover:text-neutral-950">Riwayat</a>
